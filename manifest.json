@@ -1,0 +1,17 @@
+{
+  "name": "EnGo — учи английский играя",
+  "short_name": "EnGo",
+  "description": "Учите английский язык с помощью карточек, тестов и голосового ввода.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#6366f1",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

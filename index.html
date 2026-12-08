@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EnGo — учи английский играя</title>
+    <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#6366f1">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Декоративные блобы фона -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="app">
+    <!-- Шапка -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">E</span>
+        <span class="logo-text">EnGo</span>
+      </div>
+      <button id="themeBtn" class="icon-btn" title="Сменить тему">🌙</button>
+    </header>
+
+    <!-- Плашка серии (streak) -->
+    <div class="streak-bar">
+      <span class="streak-fire">🔥</span>
+      <span id="streakText">Серия: 1 день</span>
+      <span class="streak-hint">Заходи каждый день!</span>
+    </div>
+
+    <!-- Выбор темы -->
+    <div class="themes" id="themes"></div>
+
+    <!-- Статистика + прогресс -->
+    <div class="stats-card">
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-value" id="statLearned">0</div>
+          <div class="stat-label">Выучено</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="statToday">0</div>
+          <div class="stat-label">Сегодня</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="statPercent">0%</div>
+          <div class="stat-label">Прогресс</div>
+        </div>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Направление перевода -->
+    <div class="direction-switch">
+      <button id="dirEnRuBtn" class="active">EN → RU</button>
+      <button id="dirRuEnBtn">RU → EN</button>
+    </div>
+
+    <!-- ===== РЕЖИМ: КАРТОЧКИ ===== -->
+    <div id="cardMode">
+      <div class="card" id="card">Нажми кнопку ниже, чтобы начать</div>
+      <div class="controls">
+        <button id="showAnswerBtn" class="btn-primary">Показать перевод</button>
+        <button id="nextWordBtn" class="btn-secondary">Следующее →</button>
+      </div>
+      <div class="controls">
+        <button id="speakBtn" class="btn-ghost">🔊 Произнести</button>
+        <button id="listenBtn" class="btn-ghost">🎤 Сказать слово</button>
+      </div>
+    </div>
+
+    <!-- ===== РЕЖИМ: ТЕСТ ===== -->
+    <div id="testMode" style="display:none;">
+      <div class="card" id="testQuestion">Вопрос</div>
+      <div class="test-options" id="testOptions"></div>
+
+      <div class="type-answer" id="typeAnswer" style="display:none;">
+        <input type="text" id="typeInput" placeholder="Напиши ответ..." autocomplete="off">
+        <button id="checkTypeBtn" class="btn-primary">Проверить</button>
+      </div>
+
+      <div class="test-actions">
+        <button id="nextTestBtn" class="btn-secondary" style="display:none;">Дальше →</button>
+        <button id="toggleTypeBtn" class="btn-ghost">✍️ Написать</button>
+      </div>
+    </div>
+
+    <!-- Переключение режимов -->
+    <div class="mode-switch">
+      <button id="modeCardsBtn" class="active">📚 Карточки</button>
+      <button id="modeTestBtn">📝 Тест</button>
+    </div>
+    
+  </div>
+
+  <script src="words.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
