@@ -15,30 +15,60 @@
   --shadow: 0 20px 50px -12px rgba(99, 102, 241, 0.25);
   --shadow-sm: 0 4px 15px rgba(0,0,0,0.06);
   --glass-blur: blur(20px);
+  
+  --input-bg: #ffffff;
+  --input-border: #cbd5e1;
 }
 
+/* ⬇️ ЖЕСТКОЕ ПЕРЕКЛЮЧЕНИЕ ФОНА ⬇️ */
 body.dark {
   --bg: #0b1020;
   --bg-card: rgba(30, 41, 59, 0.6);
   --bg-card-solid: #1e293b;
-  --text: #f1f5f9;
+  --text: #f8fafc;
   --text-muted: #94a3b8;
   --border: rgba(148, 163, 184, 0.15);
   --shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.6);
   --shadow-sm: 0 4px 15px rgba(0,0,0,0.3);
+  
+  --input-bg: #0f172a;
+  --input-border: #334155;
+
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+/* Тёмная тема для кнопок */
+body.dark .icon-btn {
+  background: #1e293b;
+  border-color: #334155;
+}
+body.dark .direction-switch button.active,
+body.dark .mode-switch button.active {
+  background: #334155;
+  color: #f8fafc;
+}
+body.dark .direction-switch,
+body.dark .mode-switch {
+  background: rgba(15, 23, 42, 0.6);
+}
+body.dark .type-answer input {
+  background: var(--input-bg);
+  border-color: var(--input-border);
+  color: var(--text);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
   font-family: 'Inter', 'Segoe UI', -apple-system, sans-serif;
-  background: var(--bg);
+  background-color: var(--bg) !important;
   color: var(--text);
   min-height: 100vh;
   padding: 20px 16px 40px;
   display: flex;
   justify-content: center;
-  transition: background 0.4s, color 0.4s;
+  transition: background-color 0.4s, color 0.4s;
   overflow-x: hidden;
   position: relative;
 }
@@ -57,7 +87,7 @@ body {
 .blob-2 { width: 350px; height: 350px; background: #ec4899; bottom: -100px; right: -100px; animation-delay: -7s; }
 .blob-3 { width: 300px; height: 300px; background: #10b981; top: 50%; left: 50%; animation-delay: -14s; opacity: 0.3; }
 
-body.dark .blob { opacity: 0.25; }
+body.dark .blob { opacity: 0.15; }
 
 @keyframes float {
   0%, 100% { transform: translate(0, 0) scale(1); }
@@ -377,8 +407,8 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
   text-align: center;
 }
 .type-answer input:focus { border-color: var(--primary); }
-.type-answer input.correct { border-color: var(--success); background: rgba(16, 185, 129, 0.1); }
-.type-answer input.wrong { border-color: var(--danger); background: rgba(239, 68, 68, 0.1); }
+.type-answer input.correct { border-color: var(--success); background: rgba(16, 185, 129, 0.1); color: var(--success); }
+.type-answer input.wrong { border-color: var(--danger); background: rgba(239, 68, 68, 0.1); color: var(--danger); }
 
 /* ===== РЕЖИМЫ ===== */
 .mode-switch {
@@ -408,6 +438,16 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
   box-shadow: var(--shadow-sm);
 }
 
+/* ===== ОТСТУПЫ ВНУТРИ РЕЖИМОВ ===== */
+#cardMode, #testMode {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#cardMode .controls + .controls {
+  margin-top: -4px;
+}
+
 /* ===== АДАПТИВ ===== */
 @media (max-width: 500px) {
   body { padding: 14px 12px 30px; }
@@ -417,15 +457,4 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
   .streak-hint { display: none; }
   .controls { flex-wrap: wrap; }
   .btn-primary, .btn-secondary, .btn-ghost { min-width: calc(50% - 5px); }
-}
-/* Отступы внутри режимов */
-#cardMode, #testMode {
-  display: flex;
-  flex-direction: column;
-  gap: 12px; /* расстояние между карточкой и кнопками */
-}
-
-/* Расстояние между двумя рядами кнопок (Показать/Следующее и Произнести/Сказать) */
-#cardMode .controls + .controls {
-  margin-top: -4px; /* немного подтягиваем второй ряд */
 }
