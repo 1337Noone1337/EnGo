@@ -1,4 +1,4 @@
-const CACHE_NAME = 'engo-cache-v12'; /* ⬅️ ВЕРСИЯ ОБНОВЛЕНА */
+const CACHE_NAME = 'engo-cache-v13'; /* ⬅️ ВЕРСИЯ ОБНОВЛЕНА */
 const ASSETS = [
   './',
   './index.html',

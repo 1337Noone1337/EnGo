@@ -35,6 +35,20 @@ body.dark {
 
   background-color: var(--bg) !important;
   color: var(--text) !important;
+  /* Красим html, чтобы на телефоне не было белых полос */
+html {
+  background-color: var(--bg);
+  transition: background-color 0.4s;
+}
+html.dark {
+  background-color: #0b1020;
+}
+
+/* Делаем неактивные кнопки в темной теме светлее и читаемее */
+body.dark .type-switch button:not(.active),
+body.dark .direction-switch button:not(.active),
+body.dark .mode-switch button:not(.active) {
+  color: #cbd5e1; /* Светло-серый цвет */
 }
 
 body.dark .icon-btn { background: #1e293b; border-color: #334155; }
@@ -163,10 +177,36 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .chat-message { max-width: 80%; padding: 12px 16px; border-radius: 16px; font-size: 15px; line-height: 1.4; animation: cardIn 0.3s ease; }
 .chat-message.ai { background: var(--primary-grad); color: white; align-self: flex-start; border-bottom-left-radius: 4px; }
 .chat-message.user { background: var(--bg-card-solid); color: var(--text); align-self: flex-end; border-bottom-right-radius: 4px; border: 1px solid var(--border); }
-.chat-input-box { display: flex; gap: 8px; }
-.chat-input-box input { flex: 1; padding: 14px 16px; border-radius: 14px; border: 2px solid var(--border); background: var(--bg-card); color: var(--text); font-size: 15px; outline: none; font-family: inherit; }
+
+/* ⬇️ ИСПРАВЛЕННЫЙ БЛОК ВВОДА ⬇️ */
+.chat-input-box { 
+  display: flex; 
+  gap: 8px; 
+  width: 100%; 
+}
+.chat-input-box input { 
+  flex: 1; 
+  min-width: 0; /* ⬅️ ЭТО ВАЖНО: заставляет поле сжиматься, а не вылезать за экран */
+  padding: 14px 16px; 
+  border-radius: 14px; 
+  border: 2px solid var(--border); 
+  background: var(--bg-card); 
+  color: var(--text); 
+  font-size: 15px; 
+  outline: none; 
+  font-family: inherit; 
+}
 .chat-input-box input:focus { border-color: var(--primary); }
-#chatMicBtn { padding: 14px; flex: 0 0 auto; font-size: 18px; }
+#chatSendBtn { 
+  padding: 14px 16px; 
+  flex: 0 0 auto; 
+  font-size: 14px; 
+}
+#chatMicBtn { 
+  padding: 14px; 
+  flex: 0 0 auto; 
+  font-size: 18px; 
+}
 
 /* ===== МОДАЛЬНЫЕ ОКНА ===== */
 .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; z-index: 1000; animation: fadeIn 0.2s ease; }
@@ -200,13 +240,107 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .achievement-title { font-weight: 700; font-size: 15px; }
 .achievement-desc { font-size: 12px; color: var(--text-muted); }
 
-/* ===== АДАПТИВ ===== */
-@media (max-width: 500px) {
-  body { padding: 14px 12px 30px; }
-  .logo-text { font-size: 22px; }
-  .card { font-size: 26px; padding: 50px 18px; min-height: 120px; }
-  .stat-value { font-size: 20px; }
-  .streak-hint { display: none; }
-  .controls { flex-wrap: wrap; }
-  .btn-primary, .btn-secondary, .btn-ghost { min-width: calc(50% - 5px); }
-}
+/* ===== МОБИЛЬНАЯ ВЕРСИЯ (АДАПТИВ) ===== */
+@media (max-width: 600px) {
+  body {
+    padding: 10px 8px 20px; /* Уменьшаем отступы по краям */
+    overflow-y: auto; 
+  }
+
+  .app {
+    gap: 8px; /* Уменьшаем расстояние между блоками */
+  }
+
+  /* Шапка */
+  .header {
+    padding: 0 4px;
+  }
+  .logo-icon { width: 32px; height: 32px; font-size: 16px; border-radius: 10px; }
+  .logo-text { font-size: 20px; }
+  .icon-btn { width: 32px; height: 32px; font-size: 16px; border-radius: 10px; }
+
+  /* Стрик */
+  .streak-bar {
+    padding: 8px 12px;
+    font-size: 12px;
+    border-radius: 12px;
+  }
+  .streak-fire { font-size: 16px; }
+
+  /* Кнопка достижений */
+  #achievementsBtn {
+    padding: 8px;
+    font-size: 12px;
+    border-radius: 12px;
+  }
+
+  /* Слова / Фразы */
+  .type-switch {
+    padding: 2px;
+    border-radius: 10px;
+  }
+  .type-switch button {
+    padding: 8px;
+    font-size: 12px;
+  }
+
+  /* Выбор темы */
+  .theme-select-btn {
+    padding: 10px 14px;
+    font-size: 14px;
+    border-radius: 12px;
+  }
+
+  /* Статистика */
+  .stats-card {
+    padding: 12px;
+    border-radius: 14px;
+  }
+  .stats-row { margin-bottom: 8px; }
+  .stat-value { font-size: 18px; }
+  .stat-label { font-size: 10px; }
+  .progress-bar { height: 6px; }
+
+  /* Направление перевода */
+  .direction-switch {
+    padding: 2px;
+    border-radius: 10px;
+  }
+  .direction-switch button {
+    padding: 8px;
+    font-size: 12px;
+  }
+
+  /* КАРТОЧКА (Самое важное - делаем её ниже) */
+  .card {
+    padding: 30px 15px;
+    font-size: 24px;
+    min-height: 80px; /* Уменьшаем высоту */
+    border-radius: 18px;
+  }
+
+  /* Кнопки действий */
+  #cardMode {
+    gap: 8px; /* Отступы между рядами кнопок */
+  }
+  .controls {
+    gap: 8px; /* Отступы между кнопками в ряду */
+  }
+  
+  .btn-primary, .btn-secondary, .btn-ghost {
+    padding: 10px 12px;
+    font-size: 13px;
+    border-radius: 12px;
+  }
+
+  /* Переключатель режимов (Карточки/Тест/Беседа) */
+  .mode-switch {
+    padding: 2px;
+    border-radius: 10px;
+    margin-top: 4px;
+  }
+  .mode-switch button {
+    padding: 10px;
+    font-size: 12px;
+  }
+}}

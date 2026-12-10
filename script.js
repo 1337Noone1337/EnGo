@@ -490,13 +490,19 @@ toggleTypeBtn.addEventListener('click', () => {
 
 // ================== ТЁМНАЯ ТЕМА ==================
 function applyTheme(isDark) {
+  // Красим и body, и сам тег html (чтобы не было белых полос на телефоне)
+  document.documentElement.classList.toggle('dark', isDark);
   document.body.classList.toggle('dark', isDark);
+  
   themeBtn.textContent = isDark ? '☀️' : '🌙';
   localStorage.setItem('darkMode', isDark ? '1' : '0');
+
+  // Меняем цвет верхней панели телефона (статус-бара)
+  const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+  if (metaThemeColor) {
+    metaThemeColor.setAttribute('content', isDark ? '#0b1020' : '#6366f1');
+  }
 }
-themeBtn.addEventListener('click', () => {
-  applyTheme(!document.body.classList.contains('dark'));
-});
 
 // ================== СТРИК ==================
 function updateStreak() {
