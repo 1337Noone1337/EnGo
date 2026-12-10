@@ -4,39 +4,58 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EnGo — учи английский играя</title>
-    <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#6366f1">
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="icon" type="image/png" href="icon.png">
-  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Декоративные блобы фона -->
   <div class="blob blob-1"></div>
   <div class="blob blob-2"></div>
   <div class="blob blob-3"></div>
 
   <div class="app">
-    <!-- Шапка -->
+    <!-- ШАПКА -->
     <header class="header">
       <div class="logo">
         <span class="logo-icon">E</span>
         <span class="logo-text">EnGo</span>
       </div>
-      <button id="themeBtn" class="icon-btn" title="Сменить тему">🌙</button>
+      <div style="display: flex; gap: 8px;">
+        <button id="profileBtn" class="icon-btn" title="Профиль">👤</button>
+        <button id="themeBtn" class="icon-btn" title="Сменить тему">🌙</button>
+      </div>
     </header>
 
-    <!-- Плашка серии (streak) -->
+    <!-- СТРИК -->
     <div class="streak-bar">
       <span class="streak-fire">🔥</span>
       <span id="streakText">Серия: 1 день</span>
       <span class="streak-hint">Заходи каждый день!</span>
     </div>
 
-    <!-- Выбор темы -->
-    <div class="themes" id="themes"></div>
+    <!-- КНОПКА ДОСТИЖЕНИЙ -->
+    <button id="achievementsBtn" class="btn-ghost" style="margin-top: -5px;">🏆 Мои достижения</button>
 
-    <!-- Статистика + прогресс -->
+    <!-- ТИП (Слова / Фразы) -->
+    <div class="type-switch" id="typeSwitch">
+      <button id="typeWordsBtn" class="active">📖 Слова</button>
+      <button id="typePhrasesBtn">💬 Фразы</button>
+    </div>
+
+    <!-- ВЫБОР ТЕМЫ -->
+    <div class="theme-selector">
+      <button id="themeSelectBtn" class="theme-select-btn">
+        <span id="currentThemeLabel">🌍 Все темы</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div id="themeMenu" class="theme-menu" style="display: none;">
+        <!-- Сюда скрипт вставит кнопки тем -->
+      </div>
+    </div>
+
+    <!-- СТАТИСТИКА -->
     <div class="stats-card">
       <div class="stats-row">
         <div class="stat-item">
@@ -45,7 +64,7 @@
         </div>
         <div class="stat-item">
           <div class="stat-value" id="statToday">0</div>
-          <div class="stat-label">Сегодня</div>
+          <div class="stat-label">В работе</div>
         </div>
         <div class="stat-item">
           <div class="stat-value" id="statPercent">0%</div>
@@ -57,13 +76,13 @@
       </div>
     </div>
 
-    <!-- Направление перевода -->
+    <!-- НАПРАВЛЕНИЕ -->
     <div class="direction-switch">
       <button id="dirEnRuBtn" class="active">EN → RU</button>
       <button id="dirRuEnBtn">RU → EN</button>
     </div>
 
-    <!-- ===== РЕЖИМ: КАРТОЧКИ ===== -->
+    <!-- КАРТОЧКИ -->
     <div id="cardMode">
       <div class="card" id="card">Нажми кнопку ниже, чтобы начать</div>
       <div class="controls">
@@ -72,35 +91,136 @@
       </div>
       <div class="controls">
         <button id="speakBtn" class="btn-ghost">🔊 Произнести</button>
-        <button id="listenBtn" class="btn-ghost">🎤 Сказать слово</button>
+        <button id="listenBtn" class="btn-ghost">🎤 Сказать</button>
       </div>
     </div>
 
-    <!-- ===== РЕЖИМ: ТЕСТ ===== -->
+    <!-- ТЕСТ -->
     <div id="testMode" style="display:none;">
       <div class="card" id="testQuestion">Вопрос</div>
       <div class="test-options" id="testOptions"></div>
-
       <div class="type-answer" id="typeAnswer" style="display:none;">
         <input type="text" id="typeInput" placeholder="Напиши ответ..." autocomplete="off">
         <button id="checkTypeBtn" class="btn-primary">Проверить</button>
       </div>
-
       <div class="test-actions">
         <button id="nextTestBtn" class="btn-secondary" style="display:none;">Дальше →</button>
         <button id="toggleTypeBtn" class="btn-ghost">✍️ Написать</button>
       </div>
     </div>
 
-    <!-- Переключение режимов -->
+    <!-- ЧАТ -->
+    <div id="chatMode" style="display:none;">
+      <div class="chat-container" id="chatContainer">
+        <!-- Сюда будут добавляться сообщения -->
+      </div>
+      <div class="chat-input-box">
+        <input type="text" id="chatInput" placeholder="Напиши или скажи что-нибудь..." autocomplete="off">
+        <button id="chatSendBtn" class="btn-primary">Отправить</button>
+        <button id="chatMicBtn" class="btn-ghost">🎤</button>
+      </div>
+    </div>
+
+    <!-- ПЕРЕКЛЮЧЕНИЕ РЕЖИМОВ -->
     <div class="mode-switch">
       <button id="modeCardsBtn" class="active">📚 Карточки</button>
       <button id="modeTestBtn">📝 Тест</button>
+      <button id="modeChatBtn">💬 Беседа</button>
     </div>
-    
+  </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ПРОФИЛЯ -->
+  <div id="profileModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>👤 Твой профиль</h2>
+        <button class="close-btn" onclick="document.getElementById('profileModal').style.display='none'">✖</button>
+      </div>
+      
+      <div style="margin-bottom: 16px;">
+        <label style="display:block; margin-bottom: 8px; font-weight: 600;">Как тебя зовут?</label>
+        <input type="text" id="userNameInput" placeholder="Например, Никита" style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; font-size: 16px;">
+      </div>
+
+      <!-- НОВОЕ: Выбор уровня -->
+      <div style="margin-bottom: 16px;">
+        <label style="display:block; margin-bottom: 8px; font-weight: 600;">Уровень языка</label>
+        <select id="profileLevelSelect" style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; font-size: 16px;">
+          <option value="A1">🟢 A1 — Новичок</option>
+          <option value="A2">🔵 A2 — Элементарный</option>
+          <option value="B1">🟡 B1 — Средний</option>
+          <option value="B2">🟠 B2 — Продвинутый</option>
+        </select>
+      </div>
+
+      <!-- НОВОЕ: Выбор количества слов -->
+      <div style="margin-bottom: 16px;">
+        <label style="display:block; margin-bottom: 8px; font-weight: 600;">Слов в день</label>
+        <select id="profileGoalSelect" style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; font-size: 16px;">
+          <option value="5">🐢 5 слов</option>
+          <option value="10">🚶 10 слов</option>
+          <option value="20">🚀 20 слов</option>
+          <option value="30">🔥 30 слов</option>
+        </select>
+      </div>
+
+      <button id="saveProfileBtn" class="btn-primary" style="width: 100%;">Сохранить настройки</button>
+    </div>
+  </div>
+  
+  <!-- МОДАЛЬНОЕ ОКНО ДОСТИЖЕНИЙ -->
+  <div id="achievementsModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>🏆 Достижения</h2>
+        <button class="close-btn" onclick="document.getElementById('achievementsModal').style.display='none'">✖</button>
+      </div>
+      <div id="achievementsList" class="achievements-list">
+        <!-- Сюда скрипт вставит достижения -->
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО ОНБОРДИНГА (Выбор уровня) -->
+  <div id="onboardingModal" class="modal" style="display: none;">
+    <div class="modal-content" style="text-align: center;">
+      
+      <!-- Шаг 1: Выбор уровня -->
+      <div id="stepLevel">
+        <h2 style="margin-bottom: 10px;">Добро пожаловать в EnGo! 👋</h2>
+        <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 14px;">Выбери свой уровень английского, чтобы мы подобрали подходящие слова.</p>
+        
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <button class="btn-primary" onclick="setUserLevel('A1')">🟢 A1 — Новичок (с нуля)</button>
+          <button class="btn-secondary" onclick="setUserLevel('A2')">🔵 A2 — Элементарный (знаю базу)</button>
+          <button class="btn-secondary" onclick="setUserLevel('B1')">🟡 B1 — Средний (могу общаться)</button>
+          <button class="btn-secondary" onclick="setUserLevel('B2')">🟠 B2 — Продвинутый (свободно)</button>
+        </div>
+      </div>
+
+      <!-- Шаг 2: Выбор количества слов (изначально скрыт) -->
+      <div id="stepCount" style="display: none;">
+        <h2 style="margin-bottom: 10px;">Сколько слов в день? 📚</h2>
+        <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 14px;">Выбери комфортное количество. Ты сможешь изменить это позже в профиле.</p>
+        
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <button class="btn-secondary" onclick="setDailyGoal(5)">🐢 5 слов — спокойный темп</button>
+          <button class="btn-primary" onclick="setDailyGoal(10)">🚶 10 слов — золотая середина</button>
+          <button class="btn-secondary" onclick="setDailyGoal(20)">🚀 20 слов — интенсивно</button>
+        </div>
+      </div>
+
+    </div>
   </div>
 
   <script src="words.js"></script>
   <script src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js');
+      });
+    }
+  </script>
 </body>
 </html>

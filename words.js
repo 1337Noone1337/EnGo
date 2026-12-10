@@ -1,124 +1,47 @@
-// База слов с темами. Уровень: beginner.
-const allWords = [
-  // 🍎 ЕДА
-  { en: "apple", ru: "яблоко", theme: "food" },
-  { en: "bread", ru: "хлеб", theme: "food" },
-  { en: "milk", ru: "молоко", theme: "food" },
-  { en: "water", ru: "вода", theme: "food" },
-  { en: "cheese", ru: "сыр", theme: "food" },
-  { en: "egg", ru: "яйцо", theme: "food" },
-  { en: "meat", ru: "мясо", theme: "food" },
-  { en: "fish", ru: "рыба", theme: "food" },
-  { en: "sugar", ru: "сахар", theme: "food" },
-  { en: "salt", ru: "соль", theme: "food" },
-  { en: "tea", ru: "чай", theme: "food" },
-  { en: "coffee", ru: "кофе", theme: "food" },
-  { en: "juice", ru: "сок", theme: "food" },
-  { en: "butter", ru: "масло", theme: "food" },
-  { en: "soup", ru: "суп", theme: "food" },
+let allWords = [];
 
-  // 🐾 ЖИВОТНЫЕ
-  { en: "dog", ru: "собака", theme: "animals" },
-  { en: "cat", ru: "кошка", theme: "animals" },
-  { en: "bird", ru: "птица", theme: "animals" },
-  { en: "horse", ru: "лошадь", theme: "animals" },
-  { en: "cow", ru: "корова", theme: "animals" },
-  { en: "pig", ru: "свинья", theme: "animals" },
-  { en: "sheep", ru: "овца", theme: "animals" },
-  { en: "mouse", ru: "мышь", theme: "animals" },
-  { en: "bear", ru: "медведь", theme: "animals" },
-  { en: "fox", ru: "лиса", theme: "animals" },
-  { en: "wolf", ru: "волк", theme: "animals" },
-  { en: "rabbit", ru: "кролик", theme: "animals" },
-  { en: "tiger", ru: "тигр", theme: "animals" },
-  { en: "lion", ru: "лев", theme: "animals" },
-  { en: "duck", ru: "утка", theme: "animals" },
-
-  // 🏠 ДОМ
-  { en: "house", ru: "дом", theme: "home" },
-  { en: "door", ru: "дверь", theme: "home" },
-  { en: "window", ru: "окно", theme: "home" },
-  { en: "table", ru: "стол", theme: "home" },
-  { en: "chair", ru: "стул", theme: "home" },
-  { en: "bed", ru: "кровать", theme: "home" },
-  { en: "room", ru: "комната", theme: "home" },
-  { en: "kitchen", ru: "кухня", theme: "home" },
-  { en: "floor", ru: "пол", theme: "home" },
-  { en: "wall", ru: "стена", theme: "home" },
-  { en: "roof", ru: "крыша", theme: "home" },
-  { en: "lamp", ru: "лампа", theme: "home" },
-  { en: "mirror", ru: "зеркало", theme: "home" },
-  { en: "sofa", ru: "диван", theme: "home" },
-  { en: "key", ru: "ключ", theme: "home" },
-
-  // 🏃 ГЛАГОЛЫ
-  { en: "go", ru: "идти", theme: "verbs" },
-  { en: "eat", ru: "есть", theme: "verbs" },
-  { en: "drink", ru: "пить", theme: "verbs" },
-  { en: "sleep", ru: "спать", theme: "verbs" },
-  { en: "read", ru: "читать", theme: "verbs" },
-  { en: "write", ru: "писать", theme: "verbs" },
-  { en: "speak", ru: "говорить", theme: "verbs" },
-  { en: "see", ru: "видеть", theme: "verbs" },
-  { en: "run", ru: "бежать", theme: "verbs" },
-  { en: "walk", ru: "гулять", theme: "verbs" },
-  { en: "work", ru: "работать", theme: "verbs" },
-  { en: "play", ru: "играть", theme: "verbs" },
-  { en: "think", ru: "думать", theme: "verbs" },
-  { en: "know", ru: "знать", theme: "verbs" },
-  { en: "love", ru: "любить", theme: "verbs" },
-  { en: "give", ru: "давать", theme: "verbs" },
-  { en: "take", ru: "брать", theme: "verbs" },
-  { en: "make", ru: "делать", theme: "verbs" },
-  { en: "open", ru: "открывать", theme: "verbs" },
-  { en: "close", ru: "закрывать", theme: "verbs" },
-
-  // 🎨 ПРИЛАГАТЕЛЬНЫЕ
-  { en: "big", ru: "большой", theme: "adjectives" },
-  { en: "small", ru: "маленький", theme: "adjectives" },
-  { en: "good", ru: "хороший", theme: "adjectives" },
-  { en: "bad", ru: "плохой", theme: "adjectives" },
-  { en: "new", ru: "новый", theme: "adjectives" },
-  { en: "old", ru: "старый", theme: "adjectives" },
-  { en: "hot", ru: "горячий", theme: "adjectives" },
-  { en: "cold", ru: "холодный", theme: "adjectives" },
-  { en: "fast", ru: "быстрый", theme: "adjectives" },
-  { en: "slow", ru: "медленный", theme: "adjectives" },
-  { en: "happy", ru: "счастливый", theme: "adjectives" },
-  { en: "sad", ru: "грустный", theme: "adjectives" },
-  { en: "beautiful", ru: "красивый", theme: "adjectives" },
-  { en: "red", ru: "красный", theme: "adjectives" },
-  { en: "blue", ru: "синий", theme: "adjectives" },
-  { en: "green", ru: "зелёный", theme: "adjectives" },
-  { en: "yellow", ru: "жёлтый", theme: "adjectives" },
-  { en: "black", ru: "чёрный", theme: "adjectives" },
-  { en: "white", ru: "белый", theme: "adjectives" },
-  { en: "strong", ru: "сильный", theme: "adjectives" },
-
-  // 👨‍👩‍👧 СЕМЬЯ
-  { en: "mother", ru: "мама", theme: "family" },
-  { en: "father", ru: "папа", theme: "family" },
-  { en: "sister", ru: "сестра", theme: "family" },
-  { en: "brother", ru: "брат", theme: "family" },
-  { en: "son", ru: "сын", theme: "family" },
-  { en: "daughter", ru: "дочь", theme: "family" },
-  { en: "grandmother", ru: "бабушка", theme: "family" },
-  { en: "grandfather", ru: "дедушка", theme: "family" },
-  { en: "aunt", ru: "тётя", theme: "family" },
-  { en: "uncle", ru: "дядя" , theme: "family" },
-  { en: "child", ru: "ребёнок", theme: "family" },
-  { en: "family", ru: "семья", theme: "family" },
-  { en: "wife", ru: "жена", theme: "family" },
-  { en: "husband", ru: "муж", theme: "family" },
-];
-
-// Названия тем для интерфейса
 const themes = {
-  all: { label: "🌍 Все", icon: "🌍" },
-  food: { label: "🍎 Еда", icon: "🍎" },
-  animals: { label: "🐾 Животные", icon: "🐾" },
-  home: { label: "🏠 Дом", icon: "🏠" },
-  verbs: { label: "🏃 Глаголы", icon: "🏃" },
-  adjectives: { label: "🎨 Прилагательные", icon: "🎨" },
-  family: { label: "👨‍👩‍👧 Семья", icon: "👨‍👩‍👧" },
+  all: { label: "🌍 Все" },
+  words: { label: "📖 Слова" },
+  phrases: { label: "💬 Фразы" },
+  food: { label: "🍎 Еда" },
+  animals: { label: "🐾 Животные" },
+  home: { label: "🏠 Дом" },
+  verbs: { label: "🏃 Глаголы" },
+  adjectives: { label: "🎨 Прилагательные" },
+  family: { label: "👨‍👩‍👧 Семья" },
+  transport: { label: "🚗 Транспорт" },
+  clothes: { label: "👕 Одежда" },
+  weather: { label: "🌦 Погода" },
+  work: { label: "💼 Работа" },
+  health: { label: "🏥 Здоровье" },
+  professions: { label: "👨‍💼 Профессии" },
+  nature: { label: "🌿 Природа" },
+  emotions: { label: "😊 Эмоции" },
+  tech: { label: "💻 Технологии" },
+  action_verbs: { label: "🏃‍♂️ Действия" },
+  travel_city: { label: "✈️ Путешествия" },
+  food_rest: { label: "🍽️ Рестораны" },
+  numbers_time: { label: "🕐 Числа и Время" },
+  communication: { label: "🗣️ Общение" },
+  business_edu: { label: "🎓 Учеба и Бизнес" },
+  tech_ext: { label: "💻 Технологии 2.0" },
+  sports_hobby: { label: "⚽ Спорт и Хобби" },
+  art_culture: { label: "🎨 Искусство" },
+  personality: { label: "🧠 Характер" },
+  medicine: { label: "🏥 Медицина" },
+  nature_eco: { label: "🌍 Природа и Экология" }
 };
+
+async function loadWords() {
+  try {
+    const response = await fetch('words.json');
+    allWords = await response.json();
+    window.dispatchEvent(new Event('wordsLoaded'));
+  } catch (error) {
+    console.error('Ошибка загрузки слов:', error);
+    alert('Не удалось загрузить базу слов. Проверьте соединение.');
+  }
+}
+
+loadWords();
