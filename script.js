@@ -490,7 +490,7 @@ toggleTypeBtn.addEventListener('click', () => {
 
 // ================== ТЁМНАЯ ТЕМА ==================
 function applyTheme(isDark) {
-  // Красим и body, и сам тег html (чтобы не было белых полос на телефоне)
+  // Применяем класс и к html, и к body
   document.documentElement.classList.toggle('dark', isDark);
   document.body.classList.toggle('dark', isDark);
   
@@ -503,6 +503,10 @@ function applyTheme(isDark) {
     metaThemeColor.setAttribute('content', isDark ? '#0b1020' : '#6366f1');
   }
 }
+
+themeBtn.addEventListener('click', () => {
+  applyTheme(!document.body.classList.contains('dark'));
+});
 
 // ================== СТРИК ==================
 function updateStreak() {
